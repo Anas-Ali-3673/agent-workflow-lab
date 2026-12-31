@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Workflow Lab</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">W</span> Workflow Lab</div><span class="environment"><i></i> Local simulation</span></header>
+  <main>
+    <div class="hero"><div><h1>Agent runs</h1><p>Inspect execution, recovery and credit settlement in a deterministic workflow.</p></div>
+      <label class="tenant">Demo workspace<select id="tenant"><option value="studio-a">Studio A</option><option value="studio-b">Studio B</option></select></label></div>
+    <section class="metrics" aria-label="Credit balances">
+      <div><span>Available credits</span><strong id="available">—</strong><small>Ready for new runs</small></div>
+      <div><span>Reserved credits</span><strong id="reserved">—</strong><small>Held during execution</small></div>
+      <div><span>Settled credits</span><strong id="spent">—</strong><small>Successful runs</small></div>
+    </section>
+    <div class="grid">
+      <section class="panel compose"><h2>Start a workflow</h2><p>Each new run reserves 10 demo credits.</p>
+        <form id="create"><label for="prompt">Input</label><textarea id="prompt" maxlength="500" required placeholder="Write a campaign draft for a travel mug."></textarea>
+          <label for="scenario">Provider behavior</label><select id="scenario"><option value="success">Successful response</option><option value="transient">Transient error, then retry</option><option value="permanent">Permanent failure</option></select>
+          <label for="key">Idempotency key</label><div class="key"><input id="key" required maxlength="120"><button type="button" id="new-key" class="secondary" aria-label="Generate new idempotency key">New</button></div>
+          <button type="submit" class="primary">Queue workflow</button><p id="feedback" role="status" aria-live="polite"></p></form>
+        <div class="note"><strong>Test replay protection</strong><p>Submit the same input and key twice. No duplicate run or reservation is created.</p></div>
+      </section>
+      <section class="panel"><div class="section-title"><div><h2>Run history</h2><p>Choose a run to inspect its event timeline.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+        <div id="jobs" class="jobs" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="panel timeline"><h2>Run details</h2><p id="selection">Select a run to inspect transitions and output.</p><div id="events"></div><pre id="output" hidden></pre></section>
+    <footer>Demonstration only · mock provider · sample data · no real billing or external publishing</footer>
+  </main>
+</body>
+</html>
