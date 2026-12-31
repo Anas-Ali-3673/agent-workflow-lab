@@ -1,0 +1,9 @@
+{
+  "name": "agent-workflow-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A runnable AI job lifecycle and billing reliability demonstration",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node src/server.ts", "test": "node --test test/*.test.ts" }
+}
